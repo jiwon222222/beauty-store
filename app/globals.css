@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/*
+  디자인 토큰.
+  화면의 색은 상품(내용물 색)이 담당하고, 틀은 흰색·먹색·코발트 세 가지로만 구성합니다.
+  빨강은 할인 표시에만 씁니다.
+*/
+@theme {
+  --color-ink: #1b1f27;
+  --color-sub: #677084;
+  --color-mist: #f2f4f7;
+  --color-line: #dfe3ea;
+  --color-cobalt: #2346e8;
+  --color-cobalt-deep: #1a35b8;
+  --color-sale: #d92b21;
+  --font-sans: var(--font-suit), "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+
+body {
+  color: var(--color-ink);
+  background: #fff;
+  word-break: keep-all;
+  font-feature-settings: "tnum"; /* 가격이 세로로 가지런히 맞도록 고정폭 숫자 */
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cobalt);
+  outline-offset: 2px;
+}
+
+/* 가로 스크롤 영역의 스크롤바 숨김 (카테고리 스와치) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
